@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>SCOPE — C Static Code Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="SCOPE dashboard"><span class="brand-mark">S</span><span>SCOPE<small>C STATIC ANALYZER</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="navigation">
+        <button class="nav-link active" data-view="dashboard"><span>⌂</span>Dashboard</button>
+        <button class="nav-link" data-view="editor"><span>⌘</span>Code Editor</button>
+        <button class="nav-link" data-view="lexical"><span>01</span>Lexical Analysis</button>
+        <button class="nav-link" data-view="syntax"><span>02</span>Syntax Analysis</button>
+        <button class="nav-link" data-view="semantic"><span>03</span>Semantic Analysis</button>
+        <button class="nav-link" data-view="symbols"><span>▦</span>Symbol Table</button>
+        <button class="nav-link" data-view="static"><span>◈</span>Static Analysis</button>
+        <button class="nav-link" data-view="report"><span>!</span>Error Report</button>
+        <button class="nav-link" data-view="about"><span>ⓘ</span>About Project</button>
+      </nav>
+      <div class="sidebar-bottom"><i></i> LOCAL ANALYSIS <span>·</span> NO CODE EXECUTION</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><span class="crumb">COMPILER DESIGN LAB</span><span class="slash">/</span> Static Code Analyzer</div><div class="engine"><i></i> Analysis engine ready</div></header>
+
+      <section class="view active" id="view-dashboard" data-page="dashboard">
+        <div class="eyebrow">SCOPE <span>•</span> C LANGUAGE</div>
+        <div class="hero-row"><div><h1>Static code analysis<span>.</span></h1><p>Understand what your code is doing before it runs.</p></div><button class="primary" data-go="editor">Open code editor <b>→</b></button></div>
+        <div class="metrics">
+          <article class="metric"><span>LINES OF CODE</span><strong id="metric-lines">—</strong><small>Current source</small></article>
+          <article class="metric"><span>TOKENS</span><strong id="metric-tokens">—</strong><small>Lexical units</small></article>
+          <article class="metric red"><span>ERRORS</span><strong id="metric-errors">—</strong><small>Need attention</small></article>
+          <article class="metric orange"><span>WARNINGS</span><strong id="metric-warnings">—</strong><small>Review suggested</small></article>
+        </div>
+        <div class="dashboard-grid"><article class="card welcome"><div class="card-kicker">ANALYSIS STATUS</div><h2 id="dashboard-status">Ready for your first analysis</h2><p>Type or upload a C source file. SCOPE tokenizes it, checks supported grammar and names, then reports issues. Your program is never executed.</p><button class="secondary" data-go="editor">Start analysis <span>→</span></button></article><article class="card phases"><div class="card-kicker">COMPILER PIPELINE</div><div class="phase"><b>01</b><div><strong>Lexical analysis</strong><small>Source text → tokens</small></div><i>✓</i></div><div class="phase"><b>02</b><div><strong>Syntax analysis</strong><small>Tokens → syntax tree</small></div><i>✓</i></div><div class="phase"><b>03</b><div><strong>Semantic checks</strong><small>Names, scopes, types</small></div><i>✓</i></div><div class="phase"><b>04</b><div><strong>Static checks</strong><small>Safe source patterns</small></div><i>✓</i></div></article></div>
+      </section>
+
+      <section class="view" id="view-editor" data-page="editor">
+        <div class="eyebrow">WORKSPACE <span>•</span> SOURCE EDITOR</div><div class="page-heading"><div><h1>Code editor<span>.</span></h1><p>Enter raw C source. Highlighting is intentionally separate from the source text.</p></div><span class="local-badge"><i></i> C11 SUBSET</span></div>
+        <article class="card editor-card"><div class="editor-toolbar"><div class="file-name"><span class="file-icon">C</span><strong id="file-name">main.c</strong></div><div class="editor-actions"><select id="sample-select" aria-label="Load sample"><option value="">Load sample…</option><option value="valid">Valid program</option><option value="syntax">Missing semicolon</option><option value="semantic">Undeclared variable</option><option value="unused">Unused variable</option></select><label for="file-input" class="secondary upload">↑ Upload .c/.h</label><input id="file-input" type="file" accept=".c,.h" hidden><button id="clear-button" class="secondary">Clear</button></div></div><textarea id="source-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Raw C source code" placeholder="#include <stdio.h>\n\nint main(void) {\n    return 0;\n}"></textarea><div class="editor-footer"><span id="cursor-status">Ln 1, Col 1</span><span>UTF-8 <b>·</b> LF</span></div></article>
+        <div class="editor-bottom"><div id="editor-status" class="status-text">Ready. Your code will be analyzed as text only.</div><div class="button-row"><button id="download-button" class="secondary">↓ Download .c</button><button id="analyze-button" class="primary">▶ Analyze code</button></div></div>
+      </section>
+
+      <section class="view" id="view-lexical" data-page="lexical"><div class="eyebrow">COMPILER PHASE 01 <span>•</span> LEXICAL ANALYSIS</div><div class="page-heading"><div><h1>Token stream<span>.</span></h1><p>Each token records its category and source location.</p></div><span class="count-pill" id="token-total">0 tokens</span></div><article class="card table-card"><div class="table-scroll"><table><thead><tr><th>#</th><th>VALUE</th><th>TYPE</th><th>LINE</th><th>COLUMN</th></tr></thead><tbody id="token-rows"><tr><td colspan="5" class="empty">Run analysis to see tokens.</td></tr></tbody></table></div></article></section>
+      <section class="view" id="view-syntax" data-page="syntax"><div class="eyebrow">COMPILER PHASE 02 <span>•</span> SYNTAX ANALYSIS</div><div class="page-heading"><div><h1>Grammar check<span>.</span></h1><p>Recursive-descent parsing for a documented C subset.</p></div></div><article class="card result-card"><div id="syntax-summary" class="empty">Run analysis to check syntax.</div><div id="syntax-issues" class="issue-list"></div></article><article class="card ast-card"><div class="card-kicker">ABSTRACT SYNTAX TREE</div><div id="ast-tree" class="ast-tree empty">The AST appears here after parsing.</div></article></section>
+      <section class="view" id="view-semantic" data-page="semantic"><div class="eyebrow">COMPILER PHASE 03 <span>•</span> SEMANTIC ANALYSIS</div><div class="page-heading"><div><h1>Meaning and scope<span>.</span></h1><p>Checks names, initialization, duplicate declarations and basic types.</p></div></div><article class="card result-card"><div id="semantic-summary" class="empty">Run analysis to see semantic results.</div><div id="semantic-issues" class="issue-list"></div></article></section>
+      <section class="view" id="view-symbols" data-page="symbols"><div class="eyebrow">COMPILER DATA <span>•</span> SYMBOL TABLE</div><div class="page-heading"><div><h1>Declared names<span>.</span></h1><p>Variables and parameters collected from visible scopes.</p></div><span class="count-pill" id="symbol-total">0 symbols</span></div><article class="card table-card"><div class="table-scroll"><table><thead><tr><th>NAME</th><th>TYPE</th><th>SCOPE</th><th>LINE</th><th>INITIALIZED</th><th>USAGE</th></tr></thead><tbody id="symbol-rows"><tr><td colspan="6" class="empty">Run analysis to see symbols.</td></tr></tbody></table></div></article></section>
+      <section class="view" id="view-static" data-page="static"><div class="eyebrow">COMPILER PHASE 04 <span>•</span> STATIC ANALYSIS</div><div class="page-heading"><div><h1>Source checks<span>.</span></h1><p>Conservative checks for patterns the analyzer can recognize reliably.</p></div></div><article class="card result-card"><div id="static-summary" class="empty">Run analysis to check for static issues.</div><div id="static-issues" class="issue-list"></div></article></section>
+      <section class="view" id="view-report" data-page="report"><div class="eyebrow">DIAGNOSTICS <span>•</span> ERROR REPORT</div><div class="page-heading"><div><h1>Findings<span>.</span></h1><p>Filter by severity. Each finding includes a location and a suggested correction.</p></div><select id="severity-filter" class="filter-select"><option value="ALL">All severities</option><option value="ERROR">Errors</option><option value="WARNING">Warnings</option><option value="INFORMATION">Information</option></select></div><article class="card result-card"><div id="report-issues" class="issue-list"><div class="empty">Run analysis to see findings.</div></div></article></section>
+      <section class="view" id="view-about" data-page="about"><div class="eyebrow">PROJECT NOTES <span>•</span> COMPILER DESIGN</div><div class="page-heading"><div><h1>About SCOPE<span>.</span></h1><p>A small, explainable static analyzer for a documented subset of C.</p></div></div><article class="card about-card"><h2>What it demonstrates</h2><p>SCOPE follows the familiar compiler pipeline: lexical analysis turns source text into tokens, a recursive-descent parser checks grammar and creates an abstract syntax tree, semantic analysis checks names and types, and static checks report selected source patterns. The backend never runs uploaded programs.</p><h2>Supported constructs</h2><p>Basic declarations and assignments, arithmetic and relational expressions, function definitions and calls, compound blocks, if/else, while, for, return, break, and continue. This is an educational subset, not a complete C compiler. Preprocessor lines are tokenized but not expanded.</p><h2>Known limits</h2><p>Complex C features such as macros, structs, unions, typedef resolution, pointer type rules, full array semantics, and all C conversion rules are outside this mini-project. Some warnings are conservative approximations.</p></article></section>
+
+      <footer class="footer"><span><b>SCOPE</b> · Compiler Design Mini Project</span><span>Lexer <i>→</i> Parser <i>→</i> Semantic checks <i>→</i> Static analysis</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
